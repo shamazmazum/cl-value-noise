@@ -3,13 +3,13 @@
 (deftype octave () '(integer 0 20))
 
 (sera:-> hash (fixnum fixnum fixnum fixnum)
-         (values (unsigned-byte 8) &optional))
+         (values (integer 0 4095) &optional))
 (defun hash (x y z seed)
   (declare (optimize (speed 3)))
   (macrolet ((expand (init &rest coords)
                (reduce
                 (lambda (acc c)
-                  `(aref +hash+ (logand (+ ,c ,acc) 255)))
+                  `(aref +hash+ (mod (+ ,c ,acc) 4096)))
                 coords :initial-value init)))
     (expand seed x y z)))
 
