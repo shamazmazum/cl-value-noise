@@ -77,9 +77,9 @@
          (values (single-float 0.0 1.0) &optional))
 (defun value-noise (x y z &key (octaves 5) (seed 1))
   "Generate value noise in the range \\([0, 1]\\). @c(x), @c(y) and
-@c(z) must be non-negative @c(single-float) values. @c(octaves)
-specifies the number of high-frequency components in the
-noise. @c(seed) is used to generate a unique examplar of noise."
+@c(z) must be @c(single-float) values. @c(octaves) specifies the
+number of high-frequency components in the noise. @c(seed) is used to
+generate a unique examplar of noise."
   (declare (optimize (speed 3)))
   (loop for octave fixnum below octaves
         for noise single-float = (octave-noise x y z octave seed)
